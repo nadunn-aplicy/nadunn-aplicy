@@ -25,9 +25,9 @@
 <!-- COUNTER:START -->
 <div align="center">
 
-<img src="https://nadunn-aplicy.vercel.app/api/counter" alt="Today in Sri Lanka" />
+<img src="./assets/today.svg" alt="Today's date in Sri Lanka" />
 
-<sub>🚀 Joined on <b>01 July 2024</b> · ⏱️ Live, in Sri Lanka time</sub>
+<sub>🚀 Joined on <b>01 July 2024</b> · 📅 Updated daily, Sri Lanka time</sub>
 
 </div>
 <!-- COUNTER:END -->
