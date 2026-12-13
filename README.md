@@ -25,7 +25,7 @@
 <!-- COUNTER:START -->
 <div align="center">
 
-### ⏳ 2 Years, 5 Months, 12 Days at Aplicy
+<img src="./assets/counter.svg" alt="02 Years 05 Months 12 Days at Aplicy" />
 
 <sub>🚀 Joined on <b>01 July 2024</b> · 🔄 Auto-updated daily · Last update: <b>2026-12-13</b></sub>
 
