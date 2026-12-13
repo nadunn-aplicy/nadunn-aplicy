@@ -28,10 +28,6 @@ if (m < 0) {
 }
 
 const fmt = (n) => n.toLocaleString("en-US");
-const badge = (label, value, color) =>
-  `<img src="https://img.shields.io/badge/${encodeURIComponent(label)}-${encodeURIComponent(
-    fmt(value)
-  )}-${color}?style=for-the-badge&labelColor=0d1117" alt="${label}: ${fmt(value)}" />`;
 
 const updated = now.toISOString().slice(0, 10);
 
@@ -39,11 +35,6 @@ const block = `${START}
 <div align="center">
 
 ### ⏳ ${y} Year${y === 1 ? "" : "s"}, ${m} Month${m === 1 ? "" : "s"}, ${d} Day${d === 1 ? "" : "s"} at Aplicy
-
-${badge("📅 Days", totalDays, "8A2BE2")}
-${badge("⏰ Hours", totalHours, "FF6F61")}
-${badge("⌛ Minutes", totalMinutes, "00B4D8")}
-${badge("⚡ Seconds", totalSeconds, "2EC4B6")}
 
 <sub>🚀 Joined on <b>01 July 2024</b> · 🔄 Auto-updated daily · Last update: <b>${updated}</b></sub>
 

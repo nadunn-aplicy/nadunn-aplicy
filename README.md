@@ -27,11 +27,6 @@
 
 ### ⏳ 2 Years, 5 Months, 12 Days at Aplicy
 
-<img src="https://img.shields.io/badge/%F0%9F%93%85%20Days-895-8A2BE2?style=for-the-badge&labelColor=0d1117" alt="📅 Days: 895" />
-<img src="https://img.shields.io/badge/%E2%8F%B0%20Hours-21%2C487-FF6F61?style=for-the-badge&labelColor=0d1117" alt="⏰ Hours: 21,487" />
-<img src="https://img.shields.io/badge/%E2%8C%9B%20Minutes-1%2C289%2C227-00B4D8?style=for-the-badge&labelColor=0d1117" alt="⌛ Minutes: 1,289,227" />
-<img src="https://img.shields.io/badge/%E2%9A%A1%20Seconds-77%2C353%2C651-2EC4B6?style=for-the-badge&labelColor=0d1117" alt="⚡ Seconds: 77,353,651" />
-
 <sub>🚀 Joined on <b>01 July 2024</b> · 🔄 Auto-updated daily · Last update: <b>2026-12-13</b></sub>
 
 </div>
