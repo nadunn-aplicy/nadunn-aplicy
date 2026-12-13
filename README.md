@@ -19,7 +19,7 @@
 ## 🏢 My Aplicy Journey
 
 <p align="center">
-  <img src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" width="380" alt="Coding" />
+  <img src="./assets/terminal.svg" alt="Terminal: Nadun Nanayakkara @ Aplicy, joined 01 July 2024" />
 </p>
 
 <!-- COUNTER:START -->

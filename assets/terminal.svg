@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="276" viewBox="0 0 620 276" role="img" aria-label="Terminal: Nadun Nanayakkara at Aplicy, joined 01 July 2024">
+  <title>Nadun Nanayakkara @ Aplicy</title>
+  <defs>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8A2BE2" />
+      <stop offset="50%" stop-color="#00B4D8" />
+      <stop offset="100%" stop-color="#2EC4B6" />
+    </linearGradient>
+  </defs>
+  <style>
+    text { font: 500 15px 'Fira Code', 'SF Mono', Menlo, Consolas, monospace; white-space: pre; }
+    .win { fill: #0d1117; stroke: url(#grad); stroke-width: 2; }
+    .titlebar { fill: #161b22; }
+    .title { font: 600 12px 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif; fill: #8b949e; text-anchor: middle; }
+    .p { fill: #2EC4B6; font-weight: 700; }
+    .cmd { fill: #e6edf3; }
+    .cover { fill: #0d1117; }
+    .o1 { fill: #B388FF; font-weight: 700; }
+    .o2 { fill: #00B4D8; }
+    .o3 { fill: #2EC4B6; }
+    .cursor { fill: #2EC4B6; animation: blink 1s steps(2, start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+    @keyframes c0 { 0%, 4.29% { transform: translateX(0); animation-timing-function: steps(6, end); } 7.29%, 91.43% { transform: translateX(54.2px); } 100% { transform: translateX(0); } }
+@keyframes v0 { 0%, 1.43% { opacity: 0; } 1.50%, 91.43% { opacity: 1; } 91.44%, 100% { opacity: 0; } }
+@keyframes v1 { 0%, 10.86% { opacity: 0; } 10.93%, 91.43% { opacity: 1; } 91.44%, 100% { opacity: 0; } }
+@keyframes c2 { 0%, 17.29% { transform: translateX(0); animation-timing-function: steps(15, end); } 24.79%, 91.43% { transform: translateX(135.4px); } 100% { transform: translateX(0); } }
+@keyframes v2 { 0%, 14.43% { opacity: 0; } 14.50%, 91.43% { opacity: 1; } 91.44%, 100% { opacity: 0; } }
+@keyframes v3 { 0%, 28.36% { opacity: 0; } 28.43%, 91.43% { opacity: 1; } 91.44%, 100% { opacity: 0; } }
+@keyframes c4 { 0%, 34.79% { transform: translateX(0); animation-timing-function: steps(28, end); } 48.79%, 91.43% { transform: translateX(252.8px); } 100% { transform: translateX(0); } }
+@keyframes v4 { 0%, 31.93% { opacity: 0; } 32.00%, 91.43% { opacity: 1; } 91.44%, 100% { opacity: 0; } }
+@keyframes v5 { 0%, 52.36% { opacity: 0; } 52.43%, 91.43% { opacity: 1; } 91.44%, 100% { opacity: 0; } }
+
+  </style>
+  <rect class="win" x="1" y="1" width="618" height="274" rx="12" />
+  <path class="titlebar" d="M13 2 H607 A11 11 0 0 1 618 13 V36 H2 V13 A11 11 0 0 1 13 2 Z" />
+  <circle cx="22" cy="19" r="6" fill="#ff5f56" />
+  <circle cx="42" cy="19" r="6" fill="#ffbd2e" />
+  <circle cx="62" cy="19" r="6" fill="#27c93f" />
+  <text class="title" x="310" y="23">nadun@aplicy: ~</text>
+  
+  <g style="animation: v0 14s infinite">
+    <text class="p" x="24" y="70">$</text>
+    <text class="cmd" x="42.06" y="70">whoami</text>
+    <rect class="cover" x="42.1" y="52" width="58.2" height="24" style="animation: c0 14s infinite" />
+  </g>
+  <text class="o1" x="24" y="98" style="animation: v1 14s infinite">Nadun Nanayakkara @ Aplicy</text>
+  <g style="animation: v2 14s infinite">
+    <text class="p" x="24" y="126">$</text>
+    <text class="cmd" x="42.06" y="126">cat journey.txt</text>
+    <rect class="cover" x="42.1" y="108" width="139.4" height="24" style="animation: c2 14s infinite" />
+  </g>
+  <text class="o2" x="24" y="154" style="animation: v3 14s infinite">Joined Aplicy on 01 July 2024</text>
+  <g style="animation: v4 14s infinite">
+    <text class="p" x="24" y="182">$</text>
+    <text class="cmd" x="42.06" y="182">./turn --ideas-into-products</text>
+    <rect class="cover" x="42.1" y="164" width="256.8" height="24" style="animation: c4 14s infinite" />
+  </g>
+  <text class="o3" x="24" y="210" style="animation: v5 14s infinite">[ok] Building, learning and growing every day</text>
+  <text class="p" x="24" y="238">$</text>
+  <rect class="cursor" x="42.06" y="223" width="9" height="18" />
+</svg>
