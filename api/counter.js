@@ -1,77 +1,47 @@
 // Vercel serverless function: GET /api/counter
-// Returns an SVG showing the time since joining Aplicy, calculated at
-// request time in Sri Lanka time. Hours, minutes and seconds keep ticking
-// in the viewer's browser, starting from the real current values.
+// Returns an SVG with today's date and a running clock in Sri Lanka time,
+// calculated at request time. The clock keeps ticking in the viewer's
+// browser, starting from the real current time.
 
 // Sri Lanka time (Asia/Colombo, UTC+05:30, no daylight saving).
-// Dates are shifted by this offset so the UTC getters return local values.
+// The date is shifted by this offset so the UTC getters return local values.
 const TZ_OFFSET_MS = (5 * 60 + 30) * 60 * 1000;
-const JOIN_DATE = new Date(Date.parse("2024-07-01T00:00:00+05:30") + TZ_OFFSET_MS);
+
+const DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
 const pad = (n) => String(n).padStart(2, "0");
 
-function elapsed(nowMs) {
-  const now = new Date(nowMs + TZ_OFFSET_MS);
-  let y = now.getUTCFullYear() - JOIN_DATE.getUTCFullYear();
-  let m = now.getUTCMonth() - JOIN_DATE.getUTCMonth();
-  let d = now.getUTCDate() - JOIN_DATE.getUTCDate();
-  if (d < 0) {
-    m -= 1;
-    d += new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0)).getUTCDate();
-  }
-  if (m < 0) {
-    y -= 1;
-    m += 12;
-  }
-  // Joined at midnight, so hours/minutes/seconds are the local time of day.
-  return { y, m, d, h: now.getUTCHours(), min: now.getUTCMinutes(), s: now.getUTCSeconds() };
-}
-
 // Layout
-const BOX_W = 110;
-const BOX_H = 110;
-const GAP = 14;
-const PAD_X = 20;
-const TOP = 20;
-const W = PAD_X * 2 + BOX_W * 6 + GAP * 5;
-const H = TOP * 2 + BOX_H;
-const NUM_Y = 68; // baseline of the number inside a box
-const LINE = 60; // vertical step between values in a ticking strip
+const W = 760;
+const H = 104;
+const PAD = 20;
+const BAR_H = 64;
+const BASE = PAD + 43; // text baseline inside the bar
+const LINE = 40; // vertical step between values in a ticking strip
 
-const boxX = (i) => PAD_X + i * (BOX_W + GAP);
-
-function staticBox(i, value, label) {
-  return `
-  <g transform="translate(${boxX(i)}, ${TOP})">
-    <rect class="box" width="${BOX_W}" height="${BOX_H}" rx="16" />
-    <text class="num" x="${BOX_W / 2}" y="${NUM_Y}">${pad(value)}</text>
-    <text class="label" x="${BOX_W / 2}" y="${BOX_H - 14}">${label}</text>
-  </g>`;
-}
-
-// A column of values (0..count-1) that scrolls one step every `step` seconds.
-// A negative delay starts the animation at the current value.
-function tickingBox(i, label, count, step, delaySeconds, extraClass = "") {
-  const strip = Array.from(
+// A column of values 0..count-1 centred at (cx, BASE) that scrolls one step
+// every `step` seconds. A negative delay starts it at the current value.
+function strip(cx, count, step, delaySeconds) {
+  const values = Array.from(
     { length: count },
-    (_, v) => `<text class="num" x="${BOX_W / 2}" y="${NUM_Y + v * LINE}">${pad(v)}</text>`
+    (_, v) => `<text class="clock" x="0" y="${v * LINE}">${pad(v)}</text>`
   ).join("");
-  const duration = count * step;
-  return `
-  <g transform="translate(${boxX(i)}, ${TOP})">
-    <rect class="box ${extraClass}" width="${BOX_W}" height="${BOX_H}" rx="16" />
-    <g clip-path="url(#clip)">
-      <g style="animation: tick${count} ${duration}s steps(${count}) -${delaySeconds}s infinite">${strip}</g>
-    </g>
-    <text class="label" x="${BOX_W / 2}" y="${BOX_H - 14}">${label}</text>
-  </g>`;
+  return `<g transform="translate(${cx}, ${BASE})" clip-path="url(#clip)"><g style="animation: tick${count} ${count * step}s steps(${count}) -${delaySeconds}s infinite">${values}</g></g>`;
 }
 
 function renderSvg(nowMs) {
-  const t = elapsed(nowMs);
-  const secOfDay = t.h * 3600 + t.min * 60 + t.s;
-  const secOfHour = t.min * 60 + t.s;
-  const label = `${pad(t.y)} Years ${pad(t.m)} Months ${pad(t.d)} Days at Aplicy`;
+  const now = new Date(nowMs + TZ_OFFSET_MS);
+  const h = now.getUTCHours();
+  const m = now.getUTCMinutes();
+  const s = now.getUTCSeconds();
+  const today = `${DAYS[now.getUTCDay()]}, ${pad(now.getUTCDate())} ${MONTHS[now.getUTCMonth()]} ${now.getUTCFullYear()}`;
+  const label = `Today ${today}, ${pad(h)}:${pad(m)}:${pad(s)} Sri Lanka time`;
+
+  // Clock "HH:MM:SS", right-aligned in the bar.
+  const c = W - PAD - 150;
+  const kf = (count) =>
+    `@keyframes tick${count} { from { transform: translateY(0); } to { transform: translateY(-${count * LINE}px); } }`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">
   <title>${label}</title>
@@ -81,25 +51,28 @@ function renderSvg(nowMs) {
       <stop offset="50%" stop-color="#00B4D8" />
       <stop offset="100%" stop-color="#2EC4B6" />
     </linearGradient>
-    <clipPath id="clip">
-      <rect x="0" y="${NUM_Y - 46}" width="${BOX_W}" height="${LINE}" />
-    </clipPath>
+    <clipPath id="clip"><rect x="-20" y="-30" width="40" height="${LINE}" /></clipPath>
   </defs>
   <style>
-    .box { fill: #0d1117; stroke: url(#grad); stroke-width: 2; }
-    .num { font: 700 44px 'Fira Code', 'SF Mono', Menlo, Consolas, monospace; fill: url(#grad); text-anchor: middle; }
-    .label { font: 600 12px 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif; fill: #8b949e; text-anchor: middle; letter-spacing: 3px; }
-    .pulse { animation: pulse 1s ease-in-out infinite; }
-    @keyframes tick24 { from { transform: translateY(0); } to { transform: translateY(-${24 * LINE}px); } }
-    @keyframes tick60 { from { transform: translateY(0); } to { transform: translateY(-${60 * LINE}px); } }
-    @keyframes pulse { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: 0.35; } }
+    .bar { fill: #0d1117; stroke: url(#grad); stroke-width: 2; animation: pulse 2s ease-in-out infinite; }
+    .clock { font: 700 30px 'Fira Code', 'SF Mono', Menlo, Consolas, monospace; fill: url(#grad); text-anchor: middle; }
+    .date { font: 700 24px 'Fira Code', 'SF Mono', Menlo, Consolas, monospace; fill: #e6edf3; }
+    .tag { font: 700 12px 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif; fill: #0d1117; text-anchor: middle; letter-spacing: 2px; }
+    .blink { animation: blink 1s steps(2) infinite; }
+    ${kf(24)}
+    ${kf(60)}
+    @keyframes pulse { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: 0.45; } }
+    @keyframes blink { 0% { opacity: 1; } 100% { opacity: 0.25; } }
   </style>
-  ${staticBox(0, t.y, "YEARS")}
-  ${staticBox(1, t.m, "MONTHS")}
-  ${staticBox(2, t.d, "DAYS")}
-  ${tickingBox(3, "HRS", 24, 3600, secOfDay)}
-  ${tickingBox(4, "MIN", 60, 60, secOfHour)}
-  ${tickingBox(5, "SEC", 60, 1, t.s, "pulse")}
+  <rect class="bar" x="${PAD}" y="${PAD}" width="${W - PAD * 2}" height="${BAR_H}" rx="16" />
+  <rect x="${PAD + 18}" y="${PAD + 20}" width="74" height="24" rx="12" fill="url(#grad)" />
+  <text class="tag" x="${PAD + 55}" y="${PAD + 36}">TODAY</text>
+  <text class="date" x="${PAD + 108}" y="${PAD + 41}">${today}</text>
+  ${strip(c, 24, 3600, h * 3600 + m * 60 + s)}
+  <text class="clock blink" x="${c + 27}" y="${BASE - 2}">:</text>
+  ${strip(c + 54, 60, 60, m * 60 + s)}
+  <text class="clock blink" x="${c + 81}" y="${BASE - 2}">:</text>
+  ${strip(c + 108, 60, 1, s)}
 </svg>
 `;
 }

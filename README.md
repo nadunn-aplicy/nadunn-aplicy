@@ -25,7 +25,7 @@
 <!-- COUNTER:START -->
 <div align="center">
 
-<img src="https://nadunn-aplicy.vercel.app/api/counter" alt="My time at Aplicy" />
+<img src="https://nadunn-aplicy.vercel.app/api/counter" alt="Today in Sri Lanka" />
 
 <sub>🚀 Joined on <b>01 July 2024</b> · ⏱️ Live, in Sri Lanka time</sub>
 
