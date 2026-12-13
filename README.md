@@ -1,8 +1,3 @@
-<!-- Header banner -->
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:8A2BE2,50:00B4D8,100:2EC4B6&height=200&section=header&text=Nadun%20@%20Aplicy&fontSize=52&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Building%20the%20future,%20one%20commit%20at%20a%20time&descAlignY=58&descSize=18" alt="Header" />
-</p>
-
 <!-- Typing animation -->
 <p align="center">
   <a href="https://github.com/nadunn-aplicy">
@@ -41,6 +36,33 @@
 - 🌱 Always learning and growing
 - 🤝 Open to collaborating on great ideas
 - ⚡ Fun fact: every day here is counted above 😄
+
+---
+
+## 🛠️ Tech Stack
+
+<table align="center">
+  <tr>
+    <td align="center"><b>⚙️ Backend</b></td>
+    <td><img src="https://skillicons.dev/icons?i=java,spring,maven,nodejs,express" alt="Java, Spring Boot, Maven, Node.js, Express" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>🎨 Frontend</b></td>
+    <td><img src="https://skillicons.dev/icons?i=js,react,vite,tailwind" alt="JavaScript, React, Vite, Tailwind CSS" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>📱 Mobile</b></td>
+    <td><img src="https://skillicons.dev/icons?i=flutter,dart" alt="Flutter, Dart" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>🗄️ Data &amp; Messaging</b></td>
+    <td><img src="https://skillicons.dev/icons?i=postgres,rabbitmq" alt="PostgreSQL, RabbitMQ" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>🧰 Tools</b></td>
+    <td><img src="https://skillicons.dev/icons?i=git,github,vscode" alt="Git, GitHub, VS Code" /></td>
+  </tr>
+</table>
 
 ---
 
