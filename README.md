@@ -25,9 +25,9 @@
 <!-- COUNTER:START -->
 <div align="center">
 
-<img src="./assets/counter.svg" alt="02 Years 05 Months 12 Days at Aplicy" />
+<img src="https://nadunn-aplicy.vercel.app/api/counter" alt="My time at Aplicy" />
 
-<sub>🚀 Joined on <b>01 July 2024</b> · 🔄 Auto-updated daily · Last update: <b>2026-12-13</b></sub>
+<sub>🚀 Joined on <b>01 July 2024</b> · ⏱️ Live, in Sri Lanka time</sub>
 
 </div>
 <!-- COUNTER:END -->
